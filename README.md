@@ -6,7 +6,7 @@ Manual work is dying. I build what replaces it.
 
 ## Deploy
 
-Static site. Deploy the repository root on Netlify with no build command and publish directory `.`.
+Static site. Deploy the repository root on Vercel with framework preset "Other", no build command, and output directory `.`.
 
 ## Contact
 
