@@ -1803,18 +1803,18 @@ main{position:relative;z-index:2}
     var kDefault = kline.textContent;
     var TASKS = [
       { weapon: "pistol", tp: "blood", impact: "THAA!", laugh: "BUHAHAHA!",
-        line: "Your team was not hired to copy paste.", show: 740,
+        line: "Your team was not hired to copy paste.", show: 320,
         holes: [[76, 42]] },
       { weapon: "ak47", tp: "glitch", impact: "TARR TARR TARR!", laugh: "BUHAHAHAHA!",
-        line: "Every manual task is a small leak.", show: 820,
+        line: "Every manual task is a small leak.", show: 360,
         holes: [[70, 34], [78, 52], [86, 36], [74, 66], [88, 60]] },
       { weapon: "katana", tp: "lightning", impact: "SHING! DICHKAO!", laugh: "BWAHAHAHA!",
-        line: "Automation replaces the work nobody wanted.", show: 1040, holes: [] },
+        line: "Automation replaces the work nobody wanted.", show: 460, holes: [] },
       { weapon: "shotgun", tp: "blood", impact: "DHAAAM!", laugh: "BUHAHA! BUHAHA!",
-        line: "The task dies. The team gets its time back.", show: 800,
+        line: "The task dies. The team gets its time back.", show: 350,
         holes: [[72, 36], [80, 48], [88, 34], [76, 64], [86, 58], [70, 54]] },
       { weapon: "bazooka", tp: "lightning", impact: "BOOOOM!", laugh: "BUHAHAHAHAHA!",
-        line: "Manual work had a good run. It ends here.", show: 900,
+        line: "Manual work had a good run. It ends here.", show: 400,
         holes: [[74, 40], [82, 54], [88, 38], [78, 66]] }
     ];
     var killed = 0;
@@ -2118,7 +2118,7 @@ main{position:relative;z-index:2}
       /* one elimination scene, in the task's own weapon and teleport style */
       function sceneSteps(idx, vanishVisible) {
         var cfg = TASKS[idx], task = ktasks[idx], steps = [];
-        steps.push({ d: vanishVisible ? 360 : 60, fn: function(){
+        steps.push({ d: vanishVisible ? 180 : 40, fn: function(){
           hideBubble(); hideImpact();
           if (vanishVisible) {
             tp = "out-" + cfg.tp; setPose("idle");
@@ -2126,7 +2126,7 @@ main{position:relative;z-index:2}
           }
           applyClass();
         }});
-        steps.push({ d: 280, fn: function(){
+        steps.push({ d: 170, fn: function(){
           visible = true; fading = false; callingFlag = false;
           anchor = spotForTask(idx);
           tp = "in-" + cfg.tp;
@@ -2138,25 +2138,25 @@ main{position:relative;z-index:2}
         steps.push({ d: cfg.show, fn: function(){ tp = ""; applyClass(); } });
         /* attack: laugh stops, weapon does the talking */
         if (cfg.weapon === "katana") {
-          steps.push({ d: 300, fn: function(){
+          steps.push({ d: 160, fn: function(){
             hideBubble(); tp = "";
             var spot = spotForTask(idx);
             anchor = { sec: "killer", dx: spot.dx - 74, dy: spot.dy + 52 };
             moving = true; setPose("slash-katana"); render(); applyClass();
           }});
-          steps.push({ d: 460, fn: function(){
+          steps.push({ d: 240, fn: function(){
             moving = false;
             var at = showImpact(task, cfg.impact, 0.58);
             slashArc(task);
             dropletBurst(at.x, at.y, 26, 150);
             killTask(idx); applyClass();
           }});
-          steps.push({ d: 360, fn: function(){
+          steps.push({ d: 180, fn: function(){
             anchor = spotForTask(idx); moving = true;
             setPose("idle"); render(); applyClass();
           }});
         } else if (cfg.weapon === "bazooka") {
-          steps.push({ d: 900, fn: function(){
+          steps.push({ d: 420, fn: function(){
             hideBubble(); tp = ""; moving = false;
             setPose("fire-bazooka"); firePulse();
             var at = showImpact(task, cfg.impact, 0.64);
@@ -2168,7 +2168,7 @@ main{position:relative;z-index:2}
           }});
         } else {
           var shots = cfg.weapon === "pistol" ? 1 : (cfg.weapon === "ak47" ? 5 : 3);
-          var shotMs = cfg.weapon === "pistol" ? 560 : (cfg.weapon === "ak47" ? 135 : 270);
+          var shotMs = cfg.weapon === "pistol" ? 260 : (cfg.weapon === "ak47" ? 80 : 150);
           for (var i = 0; i < shots; i++) {
             (function(shot){
               steps.push({ d: shotMs, fn: function(){
@@ -2188,12 +2188,12 @@ main{position:relative;z-index:2}
               }});
             })(i);
           }
-          steps.push({ d: 240, fn: function(){} });
+          steps.push({ d: 90, fn: function(){} });
         }
-        steps.push({ d: 620, fn: function(){
+        steps.push({ d: 110, fn: function(){
           moving = false; tp = "";
           setPose("idle");
-          showBubble(cfg.line, "line");
+          hideBubble();
           applyClass();
         }});
         return steps;
