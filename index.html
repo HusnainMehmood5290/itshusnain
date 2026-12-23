@@ -583,15 +583,17 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .ma-bubble{position:absolute;right:2px;bottom:calc(100% - 8px);width:max-content;max-width:232px;
   background:var(--paper2);color:var(--ink);border:1.5px solid var(--ink);border-radius:14px;
   padding:9px 13px;font-size:14.5px;font-weight:600;line-height:1.35;text-align:center;
-  box-shadow:0 8px 22px rgba(11,16,32,.28);opacity:0;transform:translateY(8px) scale(.92);
+  box-shadow:0 8px 22px rgba(11,16,32,.28);opacity:0;
+  transform:translateY(8px) scale(calc(.92 / var(--ma-s,1)));
+  transform-origin:100% 100%;
   transition:opacity .28s ease,transform .28s cubic-bezier(.2,1.5,.4,1)}
 .ma-bubble::after{content:"";position:absolute;right:34px;bottom:-8px;width:13px;height:13px;
   background:var(--paper2);border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
   transform:rotate(45deg)}
-.ma-bubble.show{opacity:1;transform:none}
+.ma-bubble.show{opacity:1;transform:scale(calc(1 / var(--ma-s,1)))}
 .ma-bubble.laugh{color:var(--accent-dark);font-family:var(--serif);font-style:italic;font-size:20px}
 .ma-bubble.line{font-size:13.5px;font-weight:500}
-#miniAgent.bubble-below .ma-bubble{bottom:auto;top:calc(100% - 14px)}
+#miniAgent.bubble-below .ma-bubble{bottom:auto;top:calc(100% - 14px);transform-origin:100% 0}
 #miniAgent.bubble-below .ma-bubble::after{bottom:auto;top:-8px;transform:rotate(225deg)}
 .ma-arrow{position:absolute;right:0;top:30%;width:30px;height:30px;border-radius:50%;
   background:var(--accent);color:#fff;display:none;align-items:center;justify-content:center;
@@ -772,13 +774,42 @@ main{position:relative;z-index:2}
 #miniAgent.tp-in-lightning .ma-ring{animation:ringExpand .55s ease-out both}
 @keyframes ringExpand{0%{opacity:.95;transform:translate(-50%,-50%) scale(.3)}
   100%{opacity:0;transform:translate(-50%,-50%) scale(2.5)}}
+/* balanced guide: small corner presence after the killer section.
+   The agent speaks less as the page goes deeper, then stays quiet. */
+#miniAgent.guide-corner{transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .45s ease}
+#miniAgent.guide-corner .ma-tag{display:none}
+#miniAgent .arm-l,#miniAgent .arm-r{transition:transform .35s ease}
+#miniAgent .cheek{transition:opacity .35s ease}
+#miniAgent .glasses{opacity:0;transition:opacity .35s ease}
+#miniAgent.pose-pro .glasses{opacity:1}
+#miniAgent.pose-pro .cheek{animation:none;opacity:0}
+#miniAgent.pose-pro .face-normal{display:none}
+#miniAgent.pose-pro .face-pro{display:block}
+#miniAgent.pose-pro .arm-l{transform:rotate(-14deg)}
+#miniAgent.pose-pro .arm-r{transform:rotate(14deg)}
+#miniAgent.pose-pro .head{transform:none}
+#miniAgent.pose-warm .face-normal{display:none}
+#miniAgent.pose-warm .face-happy{display:block}
+#miniAgent.pose-warm .ma-body{animation:happyBounce .8s ease-in-out infinite alternate}
+#miniAgent.pose-warm .arm-l{transform:rotate(36deg)}
+#miniAgent.pose-warm .arm-r{transform:rotate(-36deg)}
+#miniAgent.wave-r .arm-r{animation:waveArm .42s ease-in-out infinite alternate}
+#guideToggle{position:fixed;right:16px;top:56px;z-index:96;display:inline-flex;align-items:center;gap:7px;
+  background:var(--navy);color:var(--cream-on-navy);border:1px solid rgba(237,230,214,.35);
+  font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:8px 12px;border-radius:999px;
+  min-height:34px;box-shadow:0 6px 18px rgba(11,16,32,.3);opacity:.92;transition:opacity .2s,background .2s}
+#guideToggle:hover{opacity:1;background:var(--navy2)}
+#guideToggle .gt-dot{width:8px;height:8px;border-radius:50%;background:#e5383b;flex:none}
+#guideToggle.is-hidden-guide .gt-dot{background:rgba(237,230,214,.4)}
 @media(max-width:640px){
   .ma-bubble{max-width:190px;font-size:13.5px;padding:8px 11px}
   .ma-bubble.laugh{font-size:18px}
   .ma-tag{font-size:9.5px;top:100px}
+  #guideToggle{right:10px;top:48px;font-size:10.5px;padding:7px 11px;min-height:32px}
 }
 @media(prefers-reduced-motion:reduce){
   #miniAgent{display:none !important}
+  #guideToggle{display:none !important}
   .impact-word,.hole{animation:none}
 }
 
@@ -953,6 +984,17 @@ main{position:relative;z-index:2}
         <ellipse cx="110" cy="98" rx="9" ry="11" fill="#5c241c"/>
         <ellipse cx="110" cy="103" rx="6" ry="4" fill="#e5383b"/>
       </g>
+      <g class="face face-pro">
+        <path d="M81 50 h21 M118 50 h21" fill="none" stroke="#241a14" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="92" cy="65" rx="8" ry="10" fill="#fff"/><circle cx="92" cy="66" r="4.4" fill="#241a14"/><circle cx="90.5" cy="62.5" r="1.8" fill="#fff"/>
+        <ellipse cx="128" cy="65" rx="8" ry="10" fill="#fff"/><circle cx="128" cy="66" r="4.4" fill="#241a14"/><circle cx="126.5" cy="62.5" r="1.8" fill="#fff"/>
+        <path d="M99 97 h22" fill="none" stroke="#7a3b2e" stroke-width="3.6" stroke-linecap="round"/>
+      </g>
+      <g class="glasses" fill="rgba(255,255,255,.08)" stroke="#14213d" stroke-width="4">
+        <rect x="72" y="49" width="40" height="31" rx="10"/>
+        <rect x="108" y="49" width="40" height="31" rx="10"/>
+        <path d="M112 57 q-2 -4 -4 0 M72 56 L63 51 M148 56 L157 51" fill="none" stroke-linecap="round"/>
+      </g>
     </g>
   </svg>
   </div>
@@ -961,6 +1003,7 @@ main{position:relative;z-index:2}
   <div class="ma-tag">Husnain Agent</div>
   <div class="ma-arrow">↓</div>
 </div>
+<button id="guideToggle" type="button" aria-pressed="false" aria-label="Hide the guide"><span class="gt-dot" aria-hidden="true"></span><span class="gt-label">Hide guide</span></button>
 
 <div class="layout">
 <aside class="identity">
@@ -1673,9 +1716,12 @@ main{position:relative;z-index:2}
   }
 
 
-  /* Mini Husnain agent journey: calling, hybrid killer movie, goodbye.
-     Scroll is only the trigger. The movie runs on its own timing,
-     pauses when the section leaves view, and resumes on return. */
+  /* Mini Husnain agent journey: cute calling loop, hybrid killer movie,
+     then a balanced guide. Scroll is only the trigger. The movie runs on
+     its own timing, pauses when the section leaves view, and resumes on
+     return. After the killer section the same agent lives small in the
+     bottom right corner, says one or two short lines per chapter, once,
+     then stays quiet so the portfolio speaks more than he does. */
   var killer = document.getElementById("killer");
   var proof = document.getElementById("proof");
   var agent = document.getElementById("miniAgent");
@@ -1743,13 +1789,20 @@ main{position:relative;z-index:2}
       fx.id = "killerFx"; fx.setAttribute("aria-hidden", "true");
       killer.appendChild(fx);
 
+      var guideToggle = document.getElementById("guideToggle");
       var AW = 160, AH = 190;
-      var mode = "waiting"; /* waiting, calling, movie, replay, done, goodbye, gone */
+      var mode = "waiting"; /* waiting, calling, movie, replay, done, guide, goodbye, gone */
       var movieDone = false, goodbyeDone = false, lastOrder = "";
       var visible = false, detailHide = false, fading = false, moving = false;
-      var callingFlag = false, pausedFlag = false;
+      var callingFlag = false, pausedFlag = false, cornerFlag = false;
+      var guideHidden = false, journeyStarted = false, guideSpeaking = false;
       var pose = "idle", extra = "", tp = "";
-      var anchor = null; /* {sec:"killer"|"proof", dx, dy} or null for calling */
+      var anchor = null; /* {sec:"killer", dx, dy} while anchored in the killer section */
+      var spoken = {}, guideSection = null, guideTimer = null, guideToken = 0;
+      var movieSnap = null, moviePausedAway = false;
+      var GUIDE_IDS = ["proof", "work", "what", "experience", "certifications", "contact"];
+      var sectionEls = {};
+      GUIDE_IDS.forEach(function(id){ sectionEls[id] = document.getElementById(id); });
       var liveAnims = [];
       var bootAt = Date.now(), bootTimer = null;
 
@@ -1824,28 +1877,37 @@ main{position:relative;z-index:2}
         if (extra) c += " " + extra;
         if (tp) c += " tp-" + tp;
         if (callingFlag) c += " calling";
+        if (cornerFlag) c += " guide-corner";
         if (moving) c += " ma-moving";
         if (pausedFlag) c += " ma-paused";
         if (fading) c += " ma-fading";
-        if (!visible || detailHide) c += " ma-hidden";
+        if (!visible || detailHide || guideHidden) c += " ma-hidden";
         agent.className = c;
       }
+      function guideScale() {
+        var vw = window.innerWidth;
+        return vw < 640 ? 0.44 : (vw < 1180 ? 0.48 : 0.54);
+      }
       function render() {
-        var s = scale();
-        if (callingFlag && window.innerWidth < 640) s = 0.6;
-        var w = AW * s, h = AH * s;
         var vw = window.innerWidth, vh = window.innerHeight, x, y;
+        var s = cornerFlag ? guideScale() * (guideSpeaking ? 1 : 0.9) : scale();
+        if (callingFlag && vw < 640) s = 0.6;
+        var w = AW * s, h = AH * s;
+        var pad = Math.min(parseFloat(getComputedStyle(document.body).paddingBottom) || 0, 60);
         if (anchor) {
-          var sec = anchor.sec === "proof" ? proof : killer;
-          var r = sec.getBoundingClientRect();
+          var r = killer.getBoundingClientRect();
           x = r.left + anchor.dx; y = r.top + anchor.dy;
+        } else if (cornerFlag) {
+          /* small and quiet in the bottom right corner */
+          x = vw - w - 8;
+          y = vh - h - pad - 14;
         } else {
-          var pad = Math.min(parseFloat(getComputedStyle(document.body).paddingBottom) || 0, 60);
           x = vw - w - 14;
-          y = vh - h * (window.innerWidth < 640 ? 0.6 : 0.84) - pad;
+          y = vh - h * (vw < 640 ? 0.6 : 0.84) - pad;
         }
         x = Math.max(2, Math.min(x, vw - w - 2));
         agent.classList.toggle("bubble-below", !!anchor && y < 118);
+        agent.style.setProperty("--ma-s", s);
         agent.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")";
       }
       function setPose(p, ex) { pose = p; extra = ex || ""; applyClass(); }
@@ -1968,9 +2030,6 @@ main{position:relative;z-index:2}
       }
       function cornerSpot() {
         return { sec: "killer", dx: killer.clientWidth - AW * scale() - 16, dy: 84 };
-      }
-      function proofSpot() {
-        return { sec: "proof", dx: proof.clientWidth - AW * scale() * 0.42, dy: 52 };
       }
       function firePulse() {
         extra = (extra.replace(/\bfiring\b/g, "").trim() + " firing").trim();
@@ -2095,7 +2154,10 @@ main{position:relative;z-index:2}
         return order;
       }
       function startMovie() {
-        mode = "movie"; movieDone = false; goodbyeDone = false;
+        cancelGuide();
+        mode = "movie"; movieDone = false;
+        journeyStarted = true; guideSection = null; cornerFlag = false;
+        movieSnap = null; moviePausedAway = false; pausedFlag = false;
         callingFlag = false; fading = false;
         resetTasks();
         if (khint) khint.textContent = "Watch the agent work";
@@ -2105,7 +2167,7 @@ main{position:relative;z-index:2}
         order.forEach(function(idx, n){
           steps = steps.concat(sceneSteps(idx, n === 0 ? visible : true));
         });
-        steps = steps.concat(cornerReturnSteps("All done!"));
+        steps = steps.concat(cornerReturnSteps(null));
         runner.start(steps, { onDone: function(){
           mode = "done"; movieDone = true;
           if (khint) khint.textContent = "Tap any task to replay its scene";
@@ -2120,7 +2182,10 @@ main{position:relative;z-index:2}
           setTaskState(task, false); clearHoles(task);
           killed--; updateCount();
         }
-        mode = "replay"; callingFlag = false; fading = false;
+        cancelGuide();
+        mode = "replay"; journeyStarted = true; guideSection = null; cornerFlag = false;
+        movieSnap = null; moviePausedAway = false; pausedFlag = false;
+        callingFlag = false; fading = false;
         var steps = sceneSteps(idx, visible).concat(cornerReturnSteps(null));
         runner.start(steps, { onDone: function(){
           mode = "done";
@@ -2130,45 +2195,138 @@ main{position:relative;z-index:2}
         }});
         applyClass(); render();
       }
-      function startGoodbye() {
-        mode = "goodbye"; callingFlag = false;
-        var lines = [
-          { pose: "wave", text: "All done! I hope you enjoyed that.", glyph: "♥", color: "#e5383b", d: 1850 },
-          { pose: "wave", text: "Have a great time ahead!", glyph: "♥", color: "#ff7d8a", d: 1700 },
-          { pose: "flower", text: "This flower is for you. Goodbye!", glyph: "★", color: "#f2c14e", d: 1900 },
-          { pose: "bow", text: "Thank you for visiting!", glyph: null, color: null, d: 1750 }
-        ];
-        var steps = [
-          { d: visible ? 360 : 60, fn: function(){
-              hideBubble();
-              if (visible) { tp = "out-glitch"; setPose("idle"); }
-              applyClass();
-            }},
-          { d: 320, fn: function(){
-              visible = true; fading = false;
-              anchor = proofSpot();
-              tp = "in-glitch";
-              render(); applyClass();
-            }}
-        ];
-        lines.forEach(function(l, i){
-          steps.push({ d: l.d, fn: function(){
-            if (i === 0) tp = "";
-            setPose(l.pose);
-            showBubble(l.text);
-            if (l.glyph) spawnParticles(l.glyph, l.color, 7);
-            applyClass();
-          }});
-        });
-        steps.push({ d: 980, fn: function(){
-          hideBubble(); fading = true; applyClass();
-        }});
-        runner.start(steps, { onDone: function(){
-          mode = "gone"; goodbyeDone = true;
-          visible = false; fading = false;
-          applyClass();
-        }});
-        applyClass();
+      /* Balanced guide: one or two short lines per chapter, once per page
+         load, then a small quiet corner presence. Cute at the top, killer
+         in his section, professional and quiet after that. */
+      var GUIDE = {
+        proof: { pose: "hearts", quiet: "idle", lines: [
+          { text: "All done. Now the numbers.", d: 2100, glyph: "\u2665", color: "#e5383b" } ] },
+        work: { pose: "pro", quiet: "pro", lines: [
+          { text: "Production systems.", d: 1600 },
+          { text: "Scalability. Modularity.", d: 2100 } ] },
+        what: { pose: "warm", quiet: "idle", lines: [
+          { text: "Less manual work.", d: 1800 },
+          { text: "More room to grow.", d: 2000, glyph: "\u2605", color: "#f2c14e" } ] },
+        experience: { pose: "bow", quiet: "idle", lines: [
+          { text: "Process first. Tool second.", d: 2200 } ] },
+        certifications: { pose: "bow", quiet: "idle", lines: [
+          { text: "Verify them yourself.", d: 2100 } ] },
+        contact: { pose: "flower", extra: "wave-r", quiet: "idle", lines: [
+          { text: "Thank you for visiting.", d: 2000, glyph: "\u2665", color: "#ff7d8a" },
+          { text: "Have a great time ahead!", d: 2100, glyph: "\u2605", color: "#f2c14e" } ] }
+      };
+      function cancelGuide() {
+        guideToken++;
+        clearTimeout(guideTimer);
+        guideSpeaking = false;
+      }
+      function finishGuide(id, cfg) {
+        guideSpeaking = false;
+        hideBubble();
+        if (id === "contact") {
+          /* polite goodbye, then a soft fade so Hire me stays clear */
+          fading = true;
+          applyClass(); render();
+          var token = guideToken;
+          guideTimer = setTimeout(function(){
+            if (token !== guideToken) return;
+            mode = "gone"; goodbyeDone = true;
+            visible = false; fading = false; cornerFlag = false;
+            applyClass(); render();
+          }, 1000);
+        } else {
+          mode = "guide";
+          setPose(cfg.quiet);
+          applyClass(); render();
+        }
+      }
+      function runGuideLines(id, cfg) {
+        var token = ++guideToken;
+        var i = 0;
+        function step() {
+          if (token !== guideToken) return;
+          if (i >= cfg.lines.length) { finishGuide(id, cfg); return; }
+          var line = cfg.lines[i++];
+          showBubble(line.text);
+          if (line.glyph) spawnParticles(line.glyph, line.color, 5);
+          applyClass(); render();
+          guideTimer = setTimeout(function(){
+            if (token !== guideToken) return;
+            hideBubble();
+            guideTimer = setTimeout(step, i < cfg.lines.length ? 430 : 260);
+          }, line.d);
+        }
+        step();
+      }
+      function enterGuide(id) {
+        var cfg = GUIDE[id];
+        var alreadySpoken = !!spoken[id];
+        cancelGuide();
+        journeyStarted = true;
+        guideSection = id;
+        callingFlag = false; anchor = null; tp = ""; fading = false; pausedFlag = false;
+        if (id === "contact" && alreadySpoken) {
+          /* goodbye already said: stay away from the Hire me button */
+          mode = "gone"; visible = false; cornerFlag = false;
+          hideBubble(); applyClass(); render();
+          return;
+        }
+        cornerFlag = true; visible = true;
+        if (!alreadySpoken) {
+          spoken[id] = true;
+          mode = id === "contact" ? "goodbye" : "guide";
+          guideSpeaking = true;
+          setPose(cfg.pose, cfg.extra || "");
+          applyClass(); render();
+          runGuideLines(id, cfg);
+        } else {
+          mode = "guide"; guideSpeaking = false;
+          hideBubble();
+          setPose(cfg.quiet);
+          applyClass(); render();
+        }
+      }
+      function enterQuietCorner() {
+        cancelGuide();
+        journeyStarted = true;
+        guideSection = null;
+        mode = "guide";
+        callingFlag = false; anchor = null; tp = ""; fading = false; pausedFlag = false;
+        cornerFlag = true; visible = true; guideSpeaking = false;
+        hideBubble();
+        setPose("idle");
+        applyClass(); render();
+      }
+      function activeGuideId() {
+        var line = window.innerHeight * 0.45;
+        for (var i = 0; i < GUIDE_IDS.length; i++) {
+          var el = sectionEls[GUIDE_IDS[i]];
+          if (!el) continue;
+          var r = el.getBoundingClientRect();
+          if (r.top <= line && r.bottom > line) return GUIDE_IDS[i];
+        }
+        var contact = sectionEls.contact;
+        if (contact && contact.getBoundingClientRect().bottom <= line) return "contact";
+        return null;
+      }
+      /* leaving the killer section mid movie pauses it and remembers the
+         exact visual state, so returning resumes the same scene */
+      function saveMovieSnap() {
+        movieSnap = { mode: mode, pose: pose, extra: extra, tp: tp, anchor: anchor,
+          moving: moving, bubbleText: bubble.textContent, bubbleClass: bubble.className };
+      }
+      function restoreMovie() {
+        if (!movieSnap) return;
+        cancelGuide();
+        guideSection = null; cornerFlag = false; callingFlag = false; fading = false;
+        mode = movieSnap.mode; pose = movieSnap.pose; extra = movieSnap.extra;
+        tp = movieSnap.tp; anchor = movieSnap.anchor; moving = movieSnap.moving;
+        visible = true;
+        bubble.textContent = movieSnap.bubbleText;
+        bubble.className = movieSnap.bubbleClass;
+        moviePausedAway = false; movieSnap = null;
+        applyClass(); render();
+        resumeSeq();
       }
       var CALLING = [
         { pose: "wave", text: "Hi there!" },
@@ -2182,7 +2340,8 @@ main{position:relative;z-index:2}
         { pose: "flower", text: "This is for you.", glyph: "♥", color: "#ff7d8a" }
       ];
       function startCalling() {
-        mode = "calling";
+        cancelGuide();
+        mode = "calling"; guideSection = null; cornerFlag = false;
         visible = true; fading = false; callingFlag = true; anchor = null; tp = "";
         var steps = [];
         CALLING.forEach(function(c){
@@ -2210,46 +2369,150 @@ main{position:relative;z-index:2}
         if (bootTimer) return;
         bootTimer = setTimeout(function(){ bootTimer = null; zoneCheck(); }, ms);
       }
+      function updateToggle() {
+        if (!guideToggle) return;
+        guideToggle.querySelector(".gt-label").textContent = guideHidden ? "Show guide" : "Hide guide";
+        guideToggle.setAttribute("aria-pressed", guideHidden ? "true" : "false");
+        guideToggle.setAttribute("aria-label", guideHidden ? "Show the guide" : "Hide the guide");
+        guideToggle.classList.toggle("is-hidden-guide", guideHidden);
+        guideToggle.style.display = detailHide ? "none" : "";
+      }
       function zoneCheck() {
         if (detailOpen()) {
-          if (!detailHide) { detailHide = true; pauseSeq(); applyClass(); }
+          if (!detailHide) {
+            detailHide = true;
+            pauseSeq(); cancelGuide();
+            spoken.work = true; /* returning to the list stays quiet */
+            updateToggle(); applyClass();
+          }
           return;
         }
-        if (detailHide) detailHide = false;
+        if (detailHide) {
+          detailHide = false;
+          if (mode === "guide" || mode === "goodbye") guideSection = null;
+          liveAnims.forEach(function(a){ try { a.play(); } catch (e) {} });
+          updateToggle();
+        }
+        if (guideHidden) { render(); return; }
         var vh = window.innerHeight;
         var kr = killer.getBoundingClientRect();
-        var pr = proof ? proof.getBoundingClientRect() : { top: 1e9, bottom: 1e9 };
         var killerActive = kr.top < vh * 0.72 && kr.bottom > vh * 0.28;
-        var proofActive = pr.top < vh * 0.62 && pr.bottom > vh * 0.18 && kr.bottom < vh * 0.72;
-        if (mode === "waiting" || mode === "calling") {
-          if (killerActive) {
+        if (killerActive) {
+          if (moviePausedAway && movieSnap) { restoreMovie(); return; }
+          if (mode === "movie" || mode === "replay") { resumeSeq(); render(); return; }
+          if (!movieDone) {
             if (Date.now() - bootAt < 350) { scheduleBootCheck(380); return; }
             startMovie();
-          } else if (kr.top >= vh * 0.72) {
-            if (mode !== "calling") {
-              if (Date.now() - bootAt < 650) { scheduleBootCheck(680); return; }
-              startCalling();
-            }
-          } else if (mode === "calling") {
-            stopCalling();
+            return;
           }
-        } else if (mode === "movie" || mode === "replay") {
-          if (killerActive) resumeSeq(); else pauseSeq();
-        } else if (mode === "done") {
-          if (proofActive && movieDone && !goodbyeDone) startGoodbye();
-        } else if (mode === "goodbye") {
-          if (pr.bottom > 0 && pr.top < vh) resumeSeq(); else pauseSeq();
+          if (mode !== "done") {
+            /* back in the killer section after the movie: quiet corner */
+            cancelGuide();
+            guideSection = null; mode = "done";
+            cornerFlag = false; callingFlag = false; fading = false; pausedFlag = false;
+            visible = true; anchor = cornerSpot();
+            hideBubble(); setPose("idle");
+          }
+          render();
+          return;
+        }
+        /* leaving the killer section mid movie pauses the same scene */
+        if ((mode === "movie" || mode === "replay") && !moviePausedAway) {
+          pauseSeq(); saveMovieSnap(); moviePausedAway = true;
+        }
+        var gid = activeGuideId();
+        if (gid) {
+          if (gid === "proof" && !movieDone) {
+            /* fast scroll past the movie: no fake completion, stay absent
+               until the movie is done, then the proof line can still play */
+            if (guideSection !== "proof" || visible) {
+              cancelGuide();
+              guideSection = "proof"; journeyStarted = true;
+              cornerFlag = false; callingFlag = false; visible = false; pausedFlag = false;
+              hideBubble();
+              if (mode !== "movie" && mode !== "replay") mode = "guide";
+              applyClass();
+            }
+            render();
+            return;
+          }
+          if (guideSection !== gid || (mode !== "guide" && mode !== "goodbye" && mode !== "gone") ||
+              (gid === "proof" && movieDone && !spoken.proof && !visible)) {
+            enterGuide(gid);
+          }
+          render();
+          return;
+        }
+        if (kr.top >= vh * 0.72) {
+          /* hero and chapter 01, before the killer section */
+          if (!journeyStarted) {
+            if (mode === "calling") resumeSeq();
+            else if (Date.now() - bootAt < 650) scheduleBootCheck(680);
+            else startCalling();
+          } else if (!(mode === "guide" && guideSection === null && cornerFlag)) {
+            /* scrolling back up after the journey: quiet, no calling loop */
+            enterQuietCorner();
+          }
+        } else if (kr.bottom <= vh * 0.28) {
+          /* killer section above, proof not yet at the reading line */
+          if (movieDone) {
+            if (!(mode === "guide" && guideSection === null && cornerFlag)) enterQuietCorner();
+          } else if (visible) {
+            visible = false; cornerFlag = false; pausedFlag = false;
+            hideBubble(); applyClass();
+          }
         }
         render();
       }
 
       ktasks.forEach(function(task, idx){
         task.addEventListener("click", function(){
-          if (mode === "done" || mode === "gone") startReplay(idx);
+          if (guideHidden) {
+            /* guide dismissed: tasks still work by hand, no agent appears */
+            var dead = !task.classList.contains("dead");
+            setTaskState(task, dead);
+            if (!dead) clearHoles(task);
+            killed += dead ? 1 : -1; updateCount();
+            if (dead) kline.textContent = TASKS[idx].line;
+            if (killed === 5) {
+              movieDone = true;
+              if (khint) khint.textContent = "Tap any task to replay its scene";
+              kreset.textContent = "Replay the movie";
+            }
+            return;
+          }
+          if (mode === "done" || mode === "gone" || mode === "guide" || mode === "goodbye") {
+            if (moviePausedAway && movieSnap) restoreMovie();
+            else if (movieDone) startReplay(idx);
+            else startMovie();
+          }
           else if (mode === "waiting" || mode === "calling") startMovie();
         });
       });
-      kreset.addEventListener("click", function(){ startMovie(); });
+      kreset.addEventListener("click", function(){
+        if (guideHidden) {
+          resetTasks(); movieDone = false;
+          kreset.textContent = "Reset";
+          if (khint) khint.textContent = "Tap a task to eliminate it";
+          return;
+        }
+        startMovie();
+      });
+      if (guideToggle) {
+        guideToggle.addEventListener("click", function(){
+          guideHidden = !guideHidden;
+          updateToggle();
+          if (guideHidden) {
+            pauseSeq(); cancelGuide(); hideBubble(); applyClass();
+          } else {
+            if (mode === "guide" || mode === "goodbye") guideSection = null;
+            if ((mode === "movie" || mode === "replay") && !moviePausedAway) {
+              saveMovieSnap(); moviePausedAway = true;
+            }
+            zoneCheck();
+          }
+        });
+      }
 
       var lastZone = 0;
       document.addEventListener("scroll", function(){
@@ -2258,14 +2521,21 @@ main{position:relative;z-index:2}
         if (now - lastZone > 120) { lastZone = now; zoneCheck(); }
       }, { passive: true });
       window.addEventListener("resize", function(){ zoneCheck(); });
+      window.addEventListener("load", function(){ zoneCheck(); });
+      document.addEventListener("visibilitychange", function(){
+        if (!document.hidden) zoneCheck();
+      });
       setInterval(zoneCheck, 450);
       if ("IntersectionObserver" in window) {
         var zoneIO = new IntersectionObserver(function(){ zoneCheck(); },
           { threshold: [0, 0.15, 0.3, 0.5] });
         zoneIO.observe(killer);
-        if (proof) zoneIO.observe(proof);
+        GUIDE_IDS.forEach(function(id){
+          if (sectionEls[id]) zoneIO.observe(sectionEls[id]);
+        });
       }
       if (khint) khint.textContent = "Watch the agent work";
+      updateToggle();
       applyClass(); render();
       setTimeout(zoneCheck, 60);
     }
